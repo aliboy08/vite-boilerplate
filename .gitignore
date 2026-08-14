@@ -1,0 +1,24 @@
+.env
+.env.*
+!.env.example
+node_modules
+dist
+dist-ssr
+package-lock.json
+
+# Logs
+npm-debug.log*
+*.log
+
+# Vite
+.vite
+*.local
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea
+
+# OS
+.DS_Store
+Thumbs.db
