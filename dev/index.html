@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+
+<head>
+	<meta charset="utf-8" />
+	<title>fivebyfive-wp dev</title>
+</head>
+
+<body>
+	<script type="module">
+		// Visit this page with ?mode=dist to load the production build from
+		// /dist instead of the live /src source. Default (no param) is dev.
+		const useDist = new URLSearchParams(location.search).get('mode') === 'dist';
+
+		if (useDist) {
+			const manifest = await fetch('/dist/.vite/manifest.json').then((res) => res.json());
+			const entry = manifest['src/main.js'];
+
+			for (const cssFile of entry.css ?? []) {
+				const link = document.createElement('link');
+				link.rel = 'stylesheet';
+				link.href = `/dist/${cssFile}`;
+				document.head.appendChild(link);
+			}
+
+			const script = document.createElement('script');
+			script.type = 'module';
+			script.src = `/dist/${entry.file}`;
+			document.body.appendChild(script);
+		} else {
+			const script = document.createElement('script');
+			script.type = 'module';
+			script.src = '/src/main.js';
+			document.body.appendChild(script);
+		}
+	</script>
+</body>
+
+</html>
