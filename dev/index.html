@@ -12,6 +12,8 @@
 		// /dist instead of the live /src source. Default (no param) is dev.
 		const useDist = new URLSearchParams(location.search).get('mode') === 'dist';
 
+		let entrypoint_src = '/src/main.js';
+
 		if (useDist) {
 			const manifest = await fetch('/dist/.vite/manifest.json').then((res) => res.json());
 			const entry = manifest['src/main.js'];
@@ -23,16 +25,13 @@
 				document.head.appendChild(link);
 			}
 
-			const script = document.createElement('script');
-			script.type = 'module';
-			script.src = `/dist/${entry.file}`;
-			document.body.appendChild(script);
-		} else {
-			const script = document.createElement('script');
-			script.type = 'module';
-			script.src = '/src/main.js';
-			document.body.appendChild(script);
+			entrypoint_src = `/dist/${entry.file}`;
 		}
+
+		const script = document.createElement('script');
+		script.type = 'module';
+		script.src = entrypoint_src;
+		document.body.appendChild(script);
 	</script>
 </body>
 
